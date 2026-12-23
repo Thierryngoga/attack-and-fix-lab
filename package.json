@@ -1,0 +1,20 @@
+{
+  "name": "attack-and-fix-lab",
+  "version": "1.0.0",
+  "description": "Assignment 3.2 - local network only",
+  "scripts": {
+    "test": "hardhat test --network hardhat",
+    "compile": "hardhat compile"
+  },
+  "keywords": [],
+  "author": "Thierry Ngoga (BTI-20260389)",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "3.0.8",
+    "ethers": "6.17.0",
+    "hardhat": "2.26.3",
+    "solc": "0.8.20",
+    "solidity-coverage": "0.8.16"
+  }
+}

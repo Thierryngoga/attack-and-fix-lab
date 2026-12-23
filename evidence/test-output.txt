@@ -1,0 +1,42 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> attack-and-fix-lab@1.0.0 test
+> hardhat test --network hardhat
+
+Warning: Return value of low-level calls not used.
+  --> contracts/VulnerableBank.sol:44:9:
+   |
+44 |         feeCollector.call{value: amount}("");
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Compiled 5 Solidity files successfully (evm target: paris).
+
+
+  3.2 Attack-and-fix lab (local Hardhat only)
+  BEFORE | bank initially: 8.9 ETH; attacker deposit: 1.0 ETH
+  BEFORE | bank after: 0.0 ETH; attacker contract: 9.9 ETH
+  BEFORE | victim ledger: 8.811 ETH; reentries: 9
+  BEFORE | bank: 0x5FbDB2315678afecb367f032d93F642f64180aa3 attacker: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+  BEFORE | tx: 0x31726486e0062829e6b99c85927e273bf50a361409440ce274062db2d421f34a block: 4 status: 1
+    ✔ BEFORE: supplied attacker drains the vulnerable local bank (52ms)
+  AFTER | bank before: 8.9 ETH; bank after: 8.9 ETH
+  AFTER | attack reverted: Transfer failed; attacker contract: 0.0 ETH
+  AFTER | victim ledger: 8.811 ETH; reentries: 0
+  AFTER | bank: 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9 attacker: 0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9
+    ✔ AFTER: same attacker cannot drain corrected local bank (41ms)
+  BEFORE | unauthorized collector replacement succeeded; redirected fees: 0.1 ETH
+    ✔ BEFORE: unauthorized account can replace collector and collect fees
+  AFTER | both unauthorized calls reverted: Only owner; fees retained: 0.1 ETH
+    ✔ AFTER: non-owner cannot change collector or collect fees
+    ✔ AFTER: owner can set valid collector, collect exact fees, and preserve deposit liabilities
+  BEFORE | failed payout ignored; tx status: 1 fees: 0.0 ETH; bank: 10.0 ETH
+    ✔ BEFORE: failed fee payment is ignored and fee accounting disappears
+  AFTER | failed payout reverted: Fee transfer failed; fees: 0.1 ETH; bank: 10.0 ETH
+    ✔ AFTER: failed fee payment reverts and restores the accrued fees
+    ✔ AFTER: ordinary withdrawal succeeds exactly once; fee remains collectible
+    ✔ AFTER: zero deposit and empty fee collection are rejected
+
+
+  9 passing (696ms)
+
